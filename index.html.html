@@ -1,0 +1,1759 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">    
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"><title>Hospital Elite Internacional</title>
+
+<style>
+
+/* ================= RESET ================= */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+font-family:Segoe UI, Arial;
+background:#041639;
+color:#eaf2ff;
+line-height:1.6;
+overflow-x:hidden;
+}
+
+/* ================= HEADER ================= */
+header{
+background: linear-gradient(
+  90deg,
+  oklch(52% 0.105 223.128),
+  #0f1b2d
+);
+
+padding:15px 40px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+position:fixed;
+width:100%;
+top:0;
+z-index:1000;
+border-bottom:2px solid #1f2f46;
+}
+
+nav a{
+color:#eaf2ff;
+margin-left:20px;
+text-decoration:none;
+font-weight:bold;
+cursor:pointer;
+}
+
+nav a:hover{
+color:#4094ae;
+}
+
+/* ================= SECCIONES ================= */
+.seccion{
+display:none;
+padding-top:100px;
+}
+
+.activo{display:block}
+
+/* ================= HERO ================= */
+.banner{
+height:350px;
+background:url("img/hospital.png.png") center/cover no-repeat;
+filter:brightness(.65);
+}
+
+.hero{
+display:flex;
+align-items:center;
+justify-content:center;
+flex-direction:row;
+gap:50px;
+text-align:left;
+padding:40px;
+}
+
+.hero img{
+width:100%;
+border-radius:15px;
+}
+
+.hero h1{
+color:#ffffff;
+font-size:2.5rem;
+}
+
+.hero p{
+color:#ffffff;
+margin-top:10px;
+}
+
+/* ================= BOTON ================= */
+.btn{
+background:#fcfefe;
+color:#0c2030;
+padding:15px 30px;
+margin-top:20px;
+cursor:pointer;
+font-weight:bold;
+border-radius:6px;
+}
+
+.btn:hover{
+transform:scale(1.05);
+}
+
+/* ================= CONTENEDOR ================= */
+.container{
+padding:80px;
+max-width:1200px;
+margin:auto;
+}
+
+/* ================= BLOQUES ================= */
+.bloque{
+background:#285772;
+padding:40px;
+margin-bottom:30px;
+border-left:5px solid #00c2ff;
+}
+
+/* ================= BLANCO ================= */
+.blanco{
+background:#f5f8ff;
+color:#000000;
+}
+
+/* ================= GRID ================= */
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:30px;
+}
+
+/* ================= CARDS ================= */
+.card{
+background:#142033;
+border:1px solid #23344d;
+border-radius:10px;
+overflow:hidden;
+}
+
+.card img{
+width:100%;
+height:200px;
+object-fit:cover;
+}
+
+.card h3{
+padding:15px;
+}
+
+.card p{
+padding:0 15px 20px;
+}
+
+/* ================= FORM ================= */
+form{
+max-width:700px;
+margin:auto;
+background:#fff;
+padding:50px;
+border-radius:12px;
+}
+
+input,select,textarea{
+width:100%;
+padding:15px;
+margin-top:15px;
+border-radius:8px;
+border:1px solid #d4d4d4;
+}
+
+button{
+margin-top:20px;
+width:100%;
+padding:15px;
+background:#374b51;
+border:none;
+font-weight:bold;
+}
+
+/* ================= FOOTER ================= */
+footer{
+background:#12233c;
+padding:60px;
+text-align:center;
+color:#ffffff;
+border-top:2px solid #192330;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>Hospital Elite Internacional</h2>
+
+<nav>
+<a onclick="nav('inicio')">Inicio</a>
+<a onclick="nav('especialidades')">Especialidades</a> 
+<a onclick="nav('doctores')">Doctores</a>    
+<a onclick="nav('expedientes')">Expediente Clínico</a>
+<a onclick="nav('contacto')">Contactanos</a>
+</nav>
+    
+</header>
+
+<!-- INICIO -->
+<section id="inicio" class="seccion activo">
+
+<!-- IMAGEN HERO -->
+<div style="
+    position:relative;
+    width:103%;
+    height:572px;
+    margin-top:-33px;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 15px 40px rgba(0,0,0,0.25);
+">
+    <img src="img/hospital.png" style="
+        width:100%;
+        height:147%;
+        object-fit:cover;
+        filter:brightness(100%) contrast(105%) saturate(115%);
+    ">
+
+    <div style="
+        position:absolute;
+        inset:0;
+        background:linear-gradient(
+            to top,
+            rgba(255,255,255,0.15),
+            rgba(255,255,255,0.05),
+            rgba(255,255,255,0)
+        );
+    "></div>
+
+</div>
+
+<div class="container blanco" style="text-align:center; padding-top:40px;">
+
+    <h2 style="font-size:34px; margin-bottom:40px; color:#0d6efd;">
+        Nuestros Servicios
+    </h2>
+
+    <div style="
+        display:grid;
+        grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));
+        gap:20px;
+        max-width:1000px;
+        margin:auto;
+    ">
+
+        <!-- CONSULTA -->
+        <div style="
+            background:#ffffff;
+            padding:25px;
+            border-radius:12px;
+            border:1px solid #eee;
+            transition:0.3s;
+        "
+        onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 10px 25px rgba(0,0,0,0.15)'"
+        onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='none'">
+
+            <i class="fa-solid fa-user-doctor" style="font-size:30px; color:#0d6efd;"></i>
+            <h3 style="color:#0d6efd; margin:10px 0;">Consulta médica</h3>
+            <p style="color:#555;">Valoración médica con especialistas certificados.</p>
+        </div>
+
+        <!-- VIDEO CONSULTA -->
+        <div style="
+            background:#ffffff;
+            padding:25px;
+            border-radius:12px;
+            border:1px solid #eee;
+            transition:0.3s;
+        "
+        onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 10px 25px rgba(0,0,0,0.15)'"
+        onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='none'">
+
+            <i class="fa-solid fa-video" style="font-size:30px; color:#0d6efd;"></i>
+            <h3 style="color:#0d6efd; margin:10px 0;">Video consulta</h3>
+            <p style="color:#555;">Atención médica desde cualquier lugar.</p>
+        </div>
+
+        <!-- IMAGEN -->
+        <div style="
+            background:#ffffff;
+            padding:25px;
+            border-radius:12px;
+            border:1px solid #eee;
+            transition:0.3s;
+        "
+        onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 10px 25px rgba(0,0,0,0.15)'"
+        onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='none'">
+
+            <i class="fa-solid fa-x-ray" style="font-size:30px; color:#0d6efd;"></i>
+            <h3 style="color:#0d6efd; margin:10px 0;">Imagenología</h3>
+            <p style="color:#555;">Diagnóstico con tecnología avanzada.</p>
+        </div>
+
+        <!-- HOSPITALIZACIÓN -->
+        <div style="
+            background:#ffffff;
+            padding:25px;
+            border-radius:12px;
+            border:1px solid #eee;
+            transition:0.3s;
+        "
+        onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 10px 25px rgba(0,0,0,0.15)'"
+        onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='none'">
+
+            <i class="fa-solid fa-bed-pulse" style="font-size:30px; color:#0d6efd;"></i>
+            <h3 style="color:#0d6efd; margin:10px 0;">Hospitalización</h3>
+            <p style="color:#555;">Atención segura 24/7 con monitoreo médico.</p>
+        </div>
+
+        <!-- URGENCIAS -->
+        <div style="
+            background:#ffffff;
+            padding:25px;
+            border-radius:12px;
+            border:1px solid #eee;
+            transition:0.3s;
+        "
+        onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 10px 25px rgba(0,0,0,0.15)'"
+        onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='none'">
+
+            <i class="fa-solid fa-truck-medical" style="font-size:30px; color:#0d6efd;"></i>
+            <h3 style="color:#0d6efd; margin:10px 0;">Urgencias</h3>
+            <p style="color:#555;">Atención inmediata para casos críticos.</p>
+        </div>
+
+        <!-- INVESTIGACIÓN -->
+        <div style="
+            background:#ffffff;
+            padding:25px;
+            border-radius:12px;
+            border:1px solid #eee;
+            transition:0.3s;
+        "
+        onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 10px 25px rgba(0,0,0,0.15)'"
+        onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='none'">
+
+            <i class="fa-solid fa-microscope" style="font-size:30px; color:#0d6efd;"></i>
+            <h3 style="color:#0d6efd; margin:10px 0;">Investigación</h3>
+            <p style="color:#555;">Desarrollo de nuevas técnicas médicas.</p>
+        </div>
+
+        <!-- NUEVO 1 -->
+        <div style="
+            background:#ffffff;
+            padding:25px;
+            border-radius:12px;
+            border:1px solid #eee;
+            transition:0.3s;
+        "
+        onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 10px 25px rgba(0,0,0,0.15)'"
+        onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='none'">
+
+            <i class="fa-solid fa-heart-pulse" style="font-size:30px; color:#0d6efd;"></i>
+            <h3 style="color:#0d6efd; margin:10px 0;">Chequeo general</h3>
+            <p style="color:#555;">Revisión completa de tu estado de salud.</p>
+        </div>
+
+        <!-- NUEVO 2 -->
+        <div style="
+            background:#ffffff;
+            padding:25px;
+            border-radius:12px;
+            border:1px solid #eee;
+            transition:0.3s;
+        "
+        onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 10px 25px rgba(0,0,0,0.15)'"
+        onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='none'">
+
+            <i class="fa-solid fa-syringe" style="font-size:30px; color:#0d6efd;"></i>
+            <h3 style="color:#0d6efd; margin:10px 0;">Vacunación</h3>
+            <p style="color:#555;">Aplicación de vacunas seguras y certificadas.</p>
+        </div>
+
+    </div>
+</div>
+
+<div class="hero" style="
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:40px;
+    flex-wrap:wrap;
+    max-width:1100px;
+    margin:auto;
+">
+
+    <!-- IMAGEN -->
+    <div style="flex:1; min-width:280px; text-align:center;">
+        <img src="img/calidad.jpg" style="
+            width:100%;
+            max-width:450px;
+            height:320px;
+            object-fit:cover;
+            border-radius:15px;
+            box-shadow:0 10px 25px rgba(0,0,0,0.2);
+        ">
+    </div>
+
+    <!-- TEXTO -->
+    <div style="flex:1; min-width:280px;">
+
+        <h1 style="font-size:36px; color:#ffffff;">
+            Hospital de Alta Especialidad
+        </h1>
+
+        <p style="color:#ffffff; margin-top:10px;">
+            Bienvenido al Hospital Elite Internacional.
+            Ofrecemos atención médica de alta calidad, tecnología moderna,
+            especialistas certificados y atención 24/7 para nuestros pacientes.
+        </p>
+
+
+
+    </div>
+<!-- SOBRE NOSOTROS MODERNO -->
+<div class="container blanco" style="margin-top:40px; border-radius:20px; padding:60px;">
+
+    <h2 style="
+        text-align:center;
+        font-size:36px;
+        margin-bottom:10px;
+        color:#0d6efd;
+        letter-spacing:1px;
+    ">
+        Sobre Nosotros
+    </h2>
+
+    <p style="
+        max-width:750px;
+        margin:auto;
+        text-align:center;
+        color:#444;
+        line-height:1.8;
+        font-size:17px;
+    ">
+        En el Hospital Elite Internacional brindamos atención médica de alta especialidad,
+        combinando tecnología avanzada, innovación constante y un equipo profesional comprometido
+        con el bienestar de cada paciente.
+    </p>
+
+    <!-- IMÁGENES AUTOMÁTICAS (NO NECESITAS DESCARGAR) -->
+    <div style="
+        display:grid;
+        grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+        gap:20px;
+        margin-top:40px;
+    ">
+
+        <img src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3"
+        style="width:100%; height:200px; object-fit:cover; border-radius:15px; transition:.4s;"
+        onmouseover="this.style.transform='scale(1.05)'"
+        onmouseout="this.style.transform='scale(1)'">
+
+        <img src="https://images.unsplash.com/photo-1576765608535-5f04d1e3f289"
+        style="width:100%; height:200px; object-fit:cover; border-radius:15px; transition:.4s;"
+        onmouseover="this.style.transform='scale(1.05)'"
+        onmouseout="this.style.transform='scale(1)'">
+
+        <img src="https://images.unsplash.com/photo-1581595219315-a187dd40c322"
+        style="width:100%; height:200px; object-fit:cover; border-radius:15px; transition:.4s;"
+        onmouseover="this.style.transform='scale(1.05)'"
+        onmouseout="this.style.transform='scale(1)'">
+
+    </div>
+
+    <!-- TARJETAS MODERNAS -->
+    <div style="
+        display:grid;
+        grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+        gap:25px;
+        margin-top:50px;
+    ">
+
+        <!-- HISTORIA -->
+        <div style="
+            background:#ffffff;
+            padding:25px;
+            border-radius:15px;
+            box-shadow:0 10px 25px rgba(0,0,0,0.1);
+        ">
+            <h3 style="color:#0d6efd;">Nuestra Historia</h3>
+            <p style="color:#333; line-height:1.7;">
+                Hospital Elite Internacional nace con el objetivo de ofrecer servicios médicos
+                de alta especialidad, integrando innovación tecnológica y un equipo altamente capacitado.
+            </p>
+            <p style="color:#333;">
+                ✔ Experiencia médica<br>
+                ✔ Tecnología avanzada<br>
+                ✔ Atención personalizada
+            </p>
+        </div>
+
+        <!-- MISIÓN -->
+        <div style="
+            background:#ffffff;
+            padding:25px;
+            border-radius:15px;
+            box-shadow:0 10px 25px rgba(0,0,0,0.1);
+        ">
+            <h3 style="color:#0d6efd;">Misión</h3>
+            <p style="color:#333; line-height:1.7;">
+                Brindar atención médica integral con calidad, seguridad y trato humano,
+                priorizando siempre el bienestar del paciente.
+            </p>
+            <p style="color:#333;">
+                ✔ Atención integral<br>
+                ✔ Ética profesional<br>
+                ✔ Diagnóstico preciso
+            </p>
+        </div>
+
+        <!-- VISIÓN -->
+        <div style="
+            background:#ffffff;
+            padding:25px;
+            border-radius:15px;
+            box-shadow:0 10px 25px rgba(0,0,0,0.1);
+        ">
+            <h3 style="color:#0d6efd;">Visión</h3>
+            <p style="color:#333; line-height:1.7;">
+                Ser un hospital líder reconocido por su innovación, calidad médica
+                y compromiso con la salud de la sociedad.
+            </p>
+            <p style="color:#333;">
+                ✔ Liderazgo en salud<br>
+                ✔ Innovación constante<br>
+                ✔ Excelencia médica
+            </p>
+        </div>
+
+    </div>
+
+</div>
+
+    
+<!-- MAPA SECCIÓN MEJORADA -->
+<div class="container blanco" style="margin-top:40px; border-radius:15px;">
+
+    <h2 style="
+        text-align:center;
+        font-size:32px;
+        margin-bottom:20px;
+        color:#0d6efd;
+    ">
+        Nuestra Ubicación
+    </h2>
+
+    <p style="
+        text-align:center;
+        max-width:700px;
+        margin:0 auto 30px;
+        color:#555;
+    ">
+        Visítanos en nuestras instalaciones. Contamos con atención médica de calidad en una ubicación accesible.
+    </p>
+
+    <div style="
+        overflow:hidden;
+        border-radius:15px;
+        box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    ">
+        <iframe 
+            src="https://www.google.com/maps?q=Calz.+de+Tlalpan+4620,+CDMX&output=embed"
+            width="100%" 
+            height="420"
+            style="border:0;">
+        </iframe>
+    </div>
+
+</div>
+
+<!-- BLOQUE ESTILO TU IMAGEN -->
+<div style="
+    display:flex;
+    justify-content:center;
+    align-items:stretch;
+    gap:30px;
+    margin-top:50px;
+    flex-wrap:wrap;
+">
+
+    <!-- CONTENEDOR INTERNO CENTRADO -->
+    <div style="
+        display:flex;
+        gap:30px;
+        max-width:1100px;
+        width:100%;
+    ">
+
+        <!-- IZQUIERDA -->
+        <div style="
+            flex:1;
+            min-width:300px;
+            background:#2752a0;
+            padding:40px;
+            border-radius:12px;
+            color:#ffffff;
+            box-shadow:0 10px 25px rgba(255, 255, 255, 0.08);
+        ">
+
+            <h2>¿Por qué elegirnos?</h2>
+
+            <div style="margin-top:25px;">
+                <h3>Médicos especialistas</h3>
+                <p>Equipo con experiencia en columna y neurocirugía.</p>
+            </div>
+
+            <div style="margin-top:25px;">
+                <h3>Hospital especializado</h3>
+                <p>Atención moderna y profesional.</p>
+            </div>
+
+            <div style="margin-top:25px;">
+                <h3>Atención personalizada</h3>
+                <p>Tratamiento individual para cada paciente.</p>
+            </div>
+
+        </div>
+
+        <!-- DERECHA -->
+        <div style="
+            flex:1;
+            min-width:300px;
+            background:#163666;
+            padding:40px;
+            border-radius:12px;
+            color:white;
+            box-shadow:0 10px 25px rgba(0,0,0,0.15);
+        ">
+
+            <h2>Estamos listos para atenderte</h2>
+            <p>Ponte en contacto y agenda una cita</p>
+
+            <div style="margin-top:20px;">
+
+                <input type="text" id="nombreC" placeholder="Nombre*">
+<input type="text" id="telefonoC" placeholder="Teléfono*">
+<input type="email" id="correoC" placeholder="Correo*">
+<textarea id="mensajeC" placeholder="Mensaje"></textarea>
+
+<button type="button" onclick="enviarContacto()" style="
+    margin-top:15px;
+    width:100%;
+    padding:15px;
+    border:none;
+    background:#ffffff;
+    color:#061018;
+    font-weight:bold;
+    border-radius:8px;
+    cursor:pointer;
+    transition:0.3s;
+">
+    ENVIAR
+</button>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+<!-- SECCIÓN UBICACIÓN ESTILO PREMIUM -->
+<div style="
+    background:#f4f7fb;
+    padding:80px 20px;
+">
+
+    <div style="
+        max-width:1200px;
+        margin:auto;
+        display:flex;
+        flex-wrap:wrap;
+        align-items:center;
+        gap:40px;
+    ">
+
+        <!-- IMAGEN CON EFECTO -->
+        <div style="
+            flex:1;
+            min-width:300px;
+            position:relative;
+        ">
+
+            <div style="
+                border-radius:40px;
+                overflow:hidden;
+                box-shadow:0 20px 40px rgba(0,0,0,0.15);
+            ">
+                <img src="img/cama.jpg" style="
+                    width:100%;
+                    height:100%;
+                    object-fit:cover;
+                    display:block;
+                ">
+            </div>
+
+        </div>
+
+        <!-- TARJETA BLANCA -->
+        <div style="
+            flex:1;
+            min-width:300px;
+        ">
+
+            <div style="
+                background:#ffffff;
+                padding:50px;
+                border-radius:25px;
+                box-shadow:0 15px 35px rgba(0,0,0,0.1);
+            ">
+
+                <p style="color:#888; margin-bottom:10px;">
+                    No hay mejor lugar para volver a recuperar su salud
+                </p>
+
+                <h2 style="
+                    font-size:32px;
+                    color:#2f6d9c;
+                    margin-bottom:20px;
+                ">
+                    CONÓCENOS,<br>
+                    HOSPITAL ELITE INTERNACIONAL
+                </h2>
+
+                <p style="color:#444; line-height:1.8;">
+                    📍 Calz. de Tlalpan 4620, CDMX<br>
+                    📍 Alcaldía Tlalpan, Ciudad de México.<br>
+                    📍 Atención médica especializada 24/7.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+    
+    
+
+</section>
+
+<section id="doctores" class="seccion blanco">
+
+<h2 style="text-align:center; color:#0d6efd; margin:40px 0;">
+Nuestros Doctores
+</h2>
+
+<!-- GRID -->
+<div style="
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:25px;
+max-width:1100px;
+margin:auto;
+">
+
+<!-- ========== CARDS ========== -->
+<div onclick="openModal('d1')" style="width:220px;background:white;border-radius:15px;padding:20px;text-align:center;cursor:pointer;box-shadow:0 10px 25px rgba(0,0,0,0.1);">
+<img src="img/doc1.png" style="width:120px;height:120px;border-radius:50%;">
+<h3 style="color:#0d6efd;">Dr. Porta</h3>
+<p>Cardiología</p>
+</div>
+
+<div onclick="openModal('d2')" style="width:220px;background:white;border-radius:15px;padding:20px;text-align:center;cursor:pointer;box-shadow:0 10px 25px rgba(0,0,0,0.1);">
+<img src="img/doc2.png" style="width:120px;height:120px;border-radius:50%;">
+<h3 style="color:#0d6efd;">Dr. Johnny</h3>
+<p>Pediatría</p>
+</div>
+
+<div onclick="openModal('d3')" style="width:220px;background:white;border-radius:15px;padding:20px;text-align:center;cursor:pointer;box-shadow:0 10px 25px rgba(0,0,0,0.1);">
+<img src="img/doc3.jpg" style="width:120px;height:120px;border-radius:50%;">
+<h3 style="color:#0d6efd;">Dr. Carlos</h3>
+<p>Traumatología</p>
+</div>
+
+<div onclick="openModal('d4')" style="width:220px;background:white;border-radius:15px;padding:20px;text-align:center;cursor:pointer;box-shadow:0 10px 25px rgba(0,0,0,0.1);">
+<img src="img/doc4.jpg" style="width:120px;height:120px;border-radius:50%;">
+<h3 style="color:#0d6efd;">Dr. Julius</h3>
+<p>Ginecología</p>
+</div>
+
+<div onclick="openModal('d5')" style="width:220px;background:white;border-radius:15px;padding:20px;text-align:center;cursor:pointer;box-shadow:0 10px 25px rgba(0,0,0,0.1);">
+<img src="img/doc5.png" style="width:120px;height:120px;border-radius:50%;">
+<h3 style="color:#0d6efd;">Dr. House</h3>
+<p>Neurología</p>
+</div>
+
+<div onclick="openModal('d6')" style="width:220px;background:white;border-radius:15px;padding:20px;text-align:center;cursor:pointer;box-shadow:0 10px 25px rgba(0,0,0,0.1);">
+<img src="img/doc6.png" style="width:120px;height:120px;border-radius:50%;">
+<h3 style="color:#0d6efd;">Dra. Foreman</h3>
+<p>Endocrinología</p>
+</div>
+
+<div onclick="openModal('d7')" style="width:220px;background:white;border-radius:15px;padding:20px;text-align:center;cursor:pointer;box-shadow:0 10px 25px rgba(0,0,0,0.1);">
+<img src="img/doc7.png" style="width:120px;height:120px;border-radius:50%;">
+<h3 style="color:#0d6efd;">Dr. Robert</h3>
+<p>Urología</p>
+</div>
+
+<div onclick="openModal('d8')" style="width:220px;background:white;border-radius:15px;padding:20px;text-align:center;cursor:pointer;box-shadow:0 10px 25px rgba(0,0,0,0.1);">
+<img src="img/doc8.jpeg" style="width:120px;height:120px;border-radius:50%;">
+<h3 style="color:#0d6efd;">Dr. Ludwig</h3>
+<p>Oftalmología</p>
+</div>
+
+</div>
+
+<!-- FONDO OSCURO -->
+<div id="overlay" onclick="closeModal()" style="
+display:none;
+position:fixed;
+top:0;left:0;
+width:100%;height:100%;
+background:rgba(0,0,0,0.6);
+z-index:999;
+"></div>
+
+<!-- ========== MODALES ========== -->
+
+<div id="d1" class="modal"><div class="box"><span onclick="closeModal()" class="close">✖</span><img src="img/doc1.png"><h2>Dr. Porta</h2><p>Cardiología</p><p>Especialista en enfermedades del corazón, diagnóstico avanzado y tratamiento cardiovascular.</p></div></div>
+
+<div id="d2" class="modal"><div class="box"><span onclick="closeModal()" class="close">✖</span><img src="img/doc2.png"><h2>Dr. Johnny</h2><p>Pediatría</p><p>Atención médica infantil, control de crecimiento y enfermedades en niños.</p></div></div>
+
+<div id="d3" class="modal"><div class="box"><span onclick="closeModal()" class="close">✖</span><img src="img/doc3.jpg"><h2>Dr. Carlos</h2><p>Traumatología</p><p>Tratamiento de fracturas, huesos y lesiones musculares.</p></div></div>
+
+<div id="d4" class="modal"><div class="box"><span onclick="closeModal()" class="close">✖</span><img src="img/doc4.jpg"><h2>Dr. Julius</h2><p>Ginecología</p><p>Salud femenina, embarazo y control prenatal especializado.</p></div></div>
+
+<div id="d5" class="modal"><div class="box"><span onclick="closeModal()" class="close">✖</span><img src="img/doc5.png"><h2>Dr. House</h2><p>Neurología</p><p>Diagnóstico de enfermedades del cerebro y sistema nervioso.</p></div></div>
+
+<div id="d6" class="modal"><div class="box"><span onclick="closeModal()" class="close">✖</span><img src="img/doc6.png"><h2>Dra. Foreman</h2><p>Endocrinología</p><p>Tratamiento de diabetes, hormonas y problemas metabólicos.</p></div></div>
+
+<div id="d7" class="modal"><div class="box"><span onclick="closeModal()" class="close">✖</span><img src="img/doc7.png"><h2>Dr. Robert</h2><p>Urología</p><p>Enfermedades del sistema urinario y reproductor masculino.</p></div></div>
+
+<div id="d8" class="modal"><div class="box"><span onclick="closeModal()" class="close">✖</span><img src="img/doc8.jpeg"><h2>Dr. Ludwig</h2><p>Oftalmología</p><p>Especialista en ojos, visión y cirugías oculares.</p></div></div>
+
+</section>
+
+<!-- ESTILOS -->
+<style>
+.modal{
+display:none;
+position:fixed;
+top:0;left:0;
+width:100%;height:100%;
+z-index:1000;
+justify-content:center;
+align-items:center;
+}
+
+.box{
+background:white;
+padding:30px;
+border-radius:15px;
+max-width:420px;
+text-align:center;
+position:relative;
+box-shadow:0 20px 50px rgba(0,0,0,0.3);
+}
+
+.box img{
+width:120px;
+height:120px;
+border-radius:50%;
+object-fit:cover;
+margin-bottom:10px;
+}
+
+.close{
+position:absolute;
+top:10px;
+right:15px;
+cursor:pointer;
+font-size:22px;
+color:#000;
+}
+</style>
+
+<!-- JS -->
+<script>
+function openModal(id){
+document.getElementById(id).style.display="flex";
+document.getElementById("overlay").style.display="block";
+}
+
+function closeModal(){
+document.querySelectorAll(".modal").forEach(m=>m.style.display="none");
+document.getElementById("overlay").style.display="none";
+}
+</script>
+
+<!-- ================= RESEÑAS ================= -->
+<h2 style="text-align:center; color:#0d6efd; margin:70px 0 30px;">
+Reseñas de Pacientes
+</h2>
+
+<div style="overflow:hidden; max-width:1000px; margin:auto;">
+
+<div id="reviews" style="display:flex; transition:0.5s;">
+
+<!-- RESEÑA 1 -->
+<div class="review">
+<img src="img/p1.jpg" style="width:25%; height:300px; object-fit:cover; border-radius:10px;">
+<p>"Excelente atención médica, muy profesionales."</p>
+<h4>Ana García ⭐⭐⭐⭐⭐</h4>
+</div>
+
+<!-- RESEÑA 2 -->
+<div class="review">
+<img src="img/p2.jpg" style="width:26%; height:300px; object-fit:cover; border-radius:10px;">
+<p>"Muy limpio y moderno, lo recomiendo."</p>
+<h4>Luis Martínez ⭐⭐⭐⭐⭐</h4>
+</div>
+
+<!-- RESEÑA 3 -->
+<div class="review">
+<img src="img/p3.jpg" style="width:26%; height:300px; object-fit:cover; border-radius:10px;">
+<p>"Me atendieron rápido y con calidad."</p>
+<h4>Sofía Ramírez ⭐⭐⭐⭐⭐</h4>
+</div>
+
+<!-- RESEÑA 4 -->
+<div class="review">
+<img src="img/p4.png" style="width:26%; height:300px; object-fit:cover; border-radius:10px;">
+<p>"Excelente servicio y doctores muy atentos."</p>
+<h4>Carlos López ⭐⭐⭐⭐⭐</h4>
+</div>
+<!-- EXTRA -->
+<div class="review">
+<img src="img/p5.jpg">
+<p>"Instalaciones de primer nivel."</p>
+<h4>María Torres ⭐⭐⭐⭐⭐</h4>
+</div>
+
+<div class="review">
+<img src="img/p6.jpg">
+<p>"Muy buena atención en urgencias."</p>
+<h4>Jorge Ruiz ⭐⭐⭐⭐⭐</h4>
+</div>
+
+<div class="review">
+<img src="img/p7.jpg">
+<p>"Los doctores explican todo muy bien."</p>
+<h4>Elena Cruz ⭐⭐⭐⭐⭐</h4>
+</div>
+
+<div class="review">
+<img src="img/p8.jpg">
+<p>"Recomendado 100%, volvería sin duda."</p>
+<h4>Pedro Sánchez ⭐⭐⭐⭐⭐</h4>
+</div>
+
+</div>
+
+<!-- DOTS -->
+<div style="text-align:center; margin-top:20px;">
+<span class="dotR active" onclick="moveR(0)"></span>
+<span class="dotR" onclick="moveR(1)"></span>
+<span class="dotR" onclick="moveR(2)"></span>
+<span class="dotR" onclick="moveR(3)"></span>
+</div>
+
+</div>
+
+
+
+</div>
+</section>
+
+<style>
+
+/* RESEÑAS DISEÑO */
+.review{
+min-width:100%;
+padding:20px;
+text-align:center;
+}
+
+.review img{
+width:100%;
+height:220px;
+object-fit:cover;
+border-radius:12px;
+margin-bottom:15px;
+box-shadow:0 10px 20px rgba(0,0,0,0.15);
+}
+
+.review p{
+font-style:italic;
+color:#333;
+margin-bottom:10px;
+}
+
+.review h4{
+color:#0d6efd;
+}
+
+/* DOTS */
+.dotR{
+height:12px;
+width:12px;
+margin:5px;
+background:#ccc;
+border-radius:50%;
+display:inline-block;
+cursor:pointer;
+}
+
+.dotR.active{
+background:#0d6efd;
+width:25px;
+border-radius:10px;
+}
+
+</style>
+
+<script>
+let r = 0;
+
+function moveR(i){
+r = i;
+document.getElementById("reviews").style.transform = "translateX(-"+(i*100)+"%)";
+
+document.querySelectorAll(".dotR").forEach(d=>d.classList.remove("active"));
+document.querySelectorAll(".dotR")[i].classList.add("active");
+}
+
+// AUTO
+setInterval(()=>{
+r = (r+1)%4;
+moveR(r);
+},5000);
+</script>
+
+<style>
+.review{
+min-width:100%;
+background:#fff;
+padding:30px;
+border-radius:15px;
+text-align:center;
+box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+
+.review img{
+width:80px;
+height:80px;
+border-radius:50%;
+object-fit:cover;
+margin-bottom:15px;
+}
+
+.review p{
+color:#333;
+font-size:16px;
+}
+
+.review h4{
+margin-top:10px;
+color:#0d6efd;
+}
+
+.dotR{
+display:inline-block;
+width:12px;
+height:12px;
+background:#ccc;
+border-radius:50%;
+margin:5px;
+cursor:pointer;
+}
+
+.dotR.active{
+background:#0d6efd;
+width:25px;
+border-radius:10px;
+}
+</style>
+
+<script>
+let r=0;
+function moveR(i){
+r=i;
+document.getElementById("reviews").style.transform="translateX(-"+(i*100)+"%)";
+
+document.querySelectorAll(".dotR").forEach(d=>d.classList.remove("active"));
+document.querySelectorAll(".dotR")[i].classList.add("active");
+}
+
+setInterval(()=>{
+r=(r+1)%4;
+moveR(r);
+},4000);
+</script>    
+
+<!-- ================= ESPECIALIDADES ================= -->
+<section id="especialidades" class="seccion">
+
+<div style="background:#eef3f9; padding:80px 20px;">
+
+<h2 style="
+text-align:center;
+font-size:42px;
+margin-bottom:50px;
+color:#0d1b2a;
+font-weight:bold;
+">
+Nuestras Especialidades
+</h2>
+
+<div style="max-width:1300px; margin:auto; overflow:hidden; position:relative;">
+
+<div id="slider" style="display:flex; transition:0.5s;">
+
+<!-- CARD -->
+<div class="item activo">
+<i class="fa-solid fa-heart-pulse"></i>
+<h3>Cardiología</h3>
+<p>e dedica al estudio, diagnóstico y tratamiento de enfermedades del corazón y del sistema circulatorio. Maneja condiciones como la hipertensión, la insuficiencia cardíaca y las arritmias, teniendo como objetivo mantener la salud cardiovascular.</p>
+</div>
+
+<div class="item">
+<i class="fa-solid fa-scissors"></i>
+<h3>Cirugía General</h3>
+<p>Especialidad médica que trata quirúrgicamente diversas enfermedades y condiciones del cuerpo. Los cirujanos generales realizan procedimientos en el abdomen, sistema digestivo, piel, tejidos blandos y glándulas endocrinas, además de manejar emergencias quirúrgicas y traumas.</p>
+</div>
+
+<div class="item">
+<i class="fa-solid fa-user"></i>
+<h3>Cirugía Plástica</h3>
+<p>Especialidad médica que se enfoca en la reconstrucción y mejora de la apariencia física a través de procedimientos estéticos y reconstructivos, para corregir deformidades, lesiones o mejorar características faciales y corporales. Su objetivo es restaurar la función y la apariencia natural del cuerpo.</p>
+</div>
+
+<div class="item">
+<i class="fa-solid fa-vial"></i>
+<h3>Endocrinología</h3>
+<p>Se enfoca en el diagnóstico y tratamiento de trastornos hormonales y del sistema endocrino. Incluye glándulas como la tiroides, páncreas y glándulas suprarrenales, manejando condiciones como diabetes, hipotiroidismo y trastornos de crecimiento.
+
+</p>
+</div>
+
+
+
+<div class="item">
+<i class="fa-solid fa-baby"></i>
+<h3>Ginecología y Obstetricia</h3>
+<p>Encargada del estudio, diagnóstico y tratamiento de enfermedades del sistema digestivo. Incluye esófago, estómago, intestinos, hígado, páncreas y vesícula biliar.
+
+</p>
+</div>
+
+<div class="item">
+<i class="fa-solid fa-user-doctor"></i>
+<h3>Medicina General</h3>
+<p>Se enfoca en la atención integral de la salud de personas de todas las edades. Diagnostica y trata una gran variedad de enfermedades y condiciones, promoviendo la prevención y el bienestar general, y proporcionando cuidados primarios.
+
+</p>
+</div>
+
+<div class="item">
+<i class="fa-solid fa-stethoscope"></i>
+<h3>Medicina Interna</h3>
+<p>Se enfoca en el diagnóstico, tratamiento y prevención de enfermedades en adultos. Los internistas manejan desde enfermedades crónicas hasta problemas agudos, con el objetivo de ofrecer un cuidado integral y continuo.
+
+</p>
+</div>
+
+<div class="item">
+<i class="fa-solid fa-brain"></i>
+<h3>Neurocirugía</h3>
+<p>Se ocupa del diagnóstico y tratamiento quirúrgico de enfermedades del sistema nervioso central y periférico. Incluye el cerebro, la médula espinal y los nervios. Los neurocirujanos realizan procedimientos para tratar tumores, aneurismas, lesiones traumáticas y otros trastornos neurológicos.
+
+</p>
+</div>
+
+<div class="item">
+<i class="fa-solid fa-apple-whole"></i>
+<h3>Nutrición</h3>
+<p>Se enfoca en el estudio de los alimentos y su impacto en la salud. Los especialistas diseñan planes alimenticios para prevenir y tratar enfermedades, promoviendo una alimentación balanceada.
+
+</p>
+</div>
+
+<div class="item">
+<i class="fa-solid fa-eye"></i>
+<h3>Oftalmología</h3>
+<p>Se dedica al diagnóstico y tratamiento de enfermedades y trastornos de los ojos, incluyendo problemas de visión, cataratas, glaucomas y enfermedades de la retina.
+
+</p>
+</div>
+
+<div class="item">
+<i class="fa-solid fa-ear-listen"></i>
+<h3>Otorrinolaringología</h3>
+<p>Se enfoca en el diagnóstico y tratamiento de enfermedades del oído, nariz y garganta, incluyendo problemas auditivos, sinusitis y trastornos de la voz.
+
+</p>
+</div>
+
+<div class="item">
+<i class="fa-solid fa-child"></i>
+<h3>Pediatría</h3>
+<p>Se enfoca en el cuidado de la salud de los niños y niñas, desde el nacimiento hasta la adolescencia. Diagnostican y tratan enfermedades infantiles, supervisando su crecimiento y desarrollo.
+
+</p>
+</div>
+
+<div class="item">
+<i class="fa-solid fa-bone"></i>
+<h3>Traumatología</h3>
+<p>Especialidad médica que se dedica al diagnóstico y tratamiento de lesiones y enfermedades del sistema musculoesquelético. Esto incluye huesos, articulaciones, ligamentos, tendones y músculos. Los especialistas tratan fracturas, deformidades y enfermedades degenerativas como la artritis.
+
+</p>
+</div>
+
+</div>
+
+<!-- BOTONES -->
+<div style="display:flex; justify-content:center; margin-top:30px; gap:10px;">
+<div class="dot active" onclick="move(20)"></div>
+<div class="dot" onclick="move(1)"></div>
+<div class="dot" onclick="move(2)"></div>
+<div class="dot" onclick="move(3)"></div>
+</div>
+
+</div>
+</div>
+<!-- ASEGURADORAS -->
+<div style="
+    margin-top:60px;
+    width:100%;
+">
+
+    <!-- TITULO -->
+    <h2 style="
+        text-align:center;
+        font-size:34px;
+        margin-bottom:25px;
+        color:#ffffff;
+        font-weight:bold;
+    ">
+        Contamos con una amplia gama de aseguradoras
+    </h2>
+
+    <!-- IMAGEN FULL -->
+    <div style="
+        width:100%;
+        height:600px; /* 🔥 CAMBIA AQUÍ EL TAMAÑO */
+        overflow:hidden;
+        border-radius:20px;
+        box-shadow:0 10px 25px rgba(0,0,0,0.25);
+    ">
+
+        <img src="img/aseguradoras.png" style="
+            width:109%;
+            height:96%;
+            object-fit:cover;
+            filter:brightness(-0.18); /* 🔥 opcional efecto pro */
+        ">
+
+    </div>
+
+</div>    
+</section>
+    
+
+
+<!-- ================= ESTILOS ================= -->
+<style>
+.item{
+min-width:25%;
+padding:30px;
+background:white;
+margin:10px;
+border-radius:15px;
+box-shadow:0 10px 25px rgba(0,0,0,0.1);
+text-align:center;
+transition:0.3s;
+}
+
+.item:hover{
+transform:translateY(-8px);
+}
+
+.item i{
+font-size:40px;
+color:#0d6efd;
+margin-bottom:15px;
+}
+
+.item h3{
+color:#0d1b2a;
+margin-bottom:10px;
+}
+
+.item p{
+color:#555;
+font-size:14px;
+}
+
+.dot{
+width:12px;
+height:12px;
+background:#ccc;
+border-radius:50%;
+cursor:pointer;
+transition:0.3s;
+}
+
+.dot.active{
+background:#0d6efd;
+width:25px;
+border-radius:10px;
+}
+</style>
+
+<!-- ================= SCRIPT ================= -->
+<script>
+let index = 0;
+
+function move(i){
+index = i;
+document.getElementById("slider").style.transform =
+"translateX(-"+(i*100)+"%)";
+
+document.querySelectorAll(".dot").forEach(d=>d.classList.remove("active"));
+document.querySelectorAll(".dot")[i].classList.add("active");
+}
+
+setInterval(()=>{
+index = (index+1)%4;
+move(index);
+},4000);
+</script>
+
+</section>
+
+<style>
+.item{
+min-width:25%;
+padding:30px;
+background:white;
+margin:10px;
+border-radius:15px;
+box-shadow:0 10px 25px rgba(0,0,0,0.1);
+text-align:center;
+transition:0.3s;
+}
+
+.item:hover{
+transform:translateY(-8px);
+}
+
+.item i{
+font-size:40px;
+color:#0d6efd;
+margin-bottom:15px;
+}
+
+.item h3{
+color:#0d1b2a;
+margin-bottom:10px;
+}
+
+.item p{
+color:#555;
+font-size:14px;
+}
+
+.dot{
+width:12px;
+height:12px;
+background:#ccc;
+border-radius:50%;
+cursor:pointer;
+transition:0.3s;
+}
+
+.dot.active{
+background:#0d6efd;
+width:25px;
+border-radius:10px;
+}
+</style>
+
+<script>
+let index = 0;
+
+function move(i){
+index = i;
+document.getElementById("slider").style.transform = "translateX(-"+(i*100)+"%)";
+
+document.querySelectorAll(".dot").forEach(d=>d.classList.remove("active"));
+document.querySelectorAll(".dot")[i].classList.add("active");
+}
+
+// auto movimiento
+setInterval(()=>{
+index = (index+1)%4;
+move(index);
+},4000);
+</script>
+
+<section id="expedientes" class="seccion blanco">
+<div class="container">
+
+<h2 style="text-align:center; color:#0d6efd; margin-bottom:30px;">
+Expediente Clínico Digital
+</h2>
+
+<div style="
+max-width:750px;
+margin:auto;
+background:white;
+padding:40px;
+border-radius:15px;
+box-shadow:0 10px 25px rgba(0,0,0,0.1);
+">
+
+<form onsubmit="guardarExpediente(event)">
+
+<input type="text" id="paciente" placeholder="Nombre del paciente" required>
+
+<input type="number" id="edad" placeholder="Edad" required>
+
+<select id="sexo">
+<option value="">Sexo</option>
+<option>Masculino</option>
+<option>Femenino</option>
+</select>
+
+<input type="text" id="doctor" placeholder="Doctor que atiende">
+
+<textarea id="diagnostico" placeholder="Diagnóstico"></textarea>
+
+<textarea id="tratamiento" placeholder="Tratamiento"></textarea>
+
+<textarea id="observaciones" placeholder="Observaciones"></textarea>
+
+<button type="submit" style="
+background:#0d6efd;
+color:white;
+border:none;
+border-radius:8px;
+cursor:pointer;
+">
+Guardar Expediente
+</button>
+
+</form>
+
+</div>
+</div>
+</section>
+
+<section id="contacto" class="seccion blanco">
+
+<div style="padding:80px 20px; background:#f4f7fb;">
+
+<div style="
+max-width:1100px;
+margin:auto;
+background:white;
+border-radius:25px;
+box-shadow:0 20px 45px rgba(0,0,0,0.12);
+overflow:hidden;
+">
+
+<!-- ENCABEZADO -->
+<div style="
+background:linear-gradient(90deg,#0d6efd,#1b2f5a);
+color:white;
+padding:50px;
+text-align:center;
+">
+
+<h2 style="font-size:40px; margin-bottom:10px;">
+Contacto Hospital Elite Internacional
+</h2>
+
+<p style="opacity:0.9;">
+Atención médica 24/7 con tecnología avanzada y especialistas certificados
+</p>
+
+</div>
+
+<!-- CONTENIDO -->
+<div style="
+display:grid;
+grid-template-columns:1fr 1fr;
+">
+
+<!-- IMAGEN -->
+<div>
+<img src="img/docs.jpg"
+style="width:100%; height:100%; object-fit:cover;">
+</div>
+
+<!-- INFO -->
+<div style="padding:40px;">
+
+<h3 style="color:#0d6efd;">📍 Ubicación</h3>
+<p>Calz. de Tlalpan 4620, CDMX</p>
+
+<hr>
+
+<h3 style="color:#0d6efd;">📞 Teléfono</h3>
+<p>55 1234 5678</p>
+
+<hr>
+
+<h3 style="color:#0d6efd;">✉ Correo</h3>
+<p>contacto@hospitalelite.mx</p>
+
+<hr>
+
+<h3 style="color:#0d6efd;">⏰ Horario</h3>
+<p>Atención médica 24/7</p>
+
+</div>
+
+</div>
+
+<!-- REDES SOCIALES -->
+<div style="
+text-align:center;
+padding:40px;
+background:#ffffff;
+border-top:1px solid #eee;
+">
+
+<h3 style="color:#0d6efd; margin-bottom:20px;">
+Síguenos en redes sociales
+</h3>
+
+<div style="display:flex; justify-content:center; gap:30px; font-size:32px;">
+
+<a href="https://www.facebook.com" target="_blank" style="color:#1877f2;">
+<i class="fa-brands fa-facebook"></i>
+</a>
+
+<a href="https://www.instagram.com" target="_blank" style="color:#e4405f;">
+<i class="fa-brands fa-instagram"></i>
+</a>
+
+<a href="https://twitter.com" target="_blank" style="color:#000;">
+<i class="fa-brands fa-x-twitter"></i>
+</a>
+
+<a href="https://www.youtube.com" target="_blank" style="color:#ff0000;">
+<i class="fa-brands fa-youtube"></i>
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<footer style="
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    text-align:left;
+    background:#0b1f3a;
+    padding:60px;
+    color:white;
+    flex-wrap:wrap;
+    gap:30px;
+">
+
+<!-- IZQUIERDA -->
+<div style="flex:1; min-width:250px;">
+    <p><strong>HOSPITAL ELITE</strong></p>
+    <p>Licencia Sanitaria AM 09 012 0003</p>
+    <p>Permiso publicitario 233300201A0944</p>
+</div>
+
+<!-- CENTRO -->
+<div style="flex:1; min-width:250px; text-align:center;">
+    <h3>Contacto</h3>
+    <p>Calz. de Tlalpan 4620, Tlalpan, CDMX</p>
+    <p>+55 5655-4964</p>
+    <p>info@hospitalelite.mx</p>
+</div>
+
+<!-- DERECHA -->
+<div style="flex:1; min-width:250px; text-align:right;">
+
+    <h3>Atención</h3>
+    <p onclick="nav('inicio')" style="cursor:pointer;">Nosotros</p>
+    <p onclick="nav('citas')" style="cursor:pointer;">Agenda una Cita</p>
+
+    <h3 style="margin-top:20px;">Síguenos</h3>
+
+    <!-- ICONOS REDES -->
+    <div style="margin-top:10px; font-size:22px;">
+
+        <a href="#" style="color:white; margin-left:10px;">
+            <i class="fa-brands fa-facebook"></i>
+        </a>
+
+        <a href="#" style="color:white; margin-left:10px;">
+            <i class="fa-brands fa-instagram"></i>
+        </a>
+
+        <a href="#" style="color:white; margin-left:10px;">
+            <i class="fa-brands fa-linkedin"></i>
+        </a>
+
+    </div>
+
+    <p style="margin-top:20px;">Aviso de privacidad</p>
+
+</div>
+
+</footer>
+
+<script>
+function nav(id){
+    document.querySelectorAll(".seccion").forEach(s => {
+        s.classList.remove("activo");
+    });
+
+    document.getElementById(id).classList.add("activo");
+}
+</script>
+<script>
+function guardarExpediente(e){
+e.preventDefault();
+
+fetch("https://script.google.com/macros/s/AKfycbzbfv33NAQzRFUB9PO4j2OKUKK9Tt1xDIutMfroPAKNtIqnO-9gbXr3rHN--iR2eFkk/exec", {
+method:"POST",
+body: JSON.stringify({
+nombre: document.getElementById("paciente").value,
+edad: document.getElementById("edad").value,
+sexo: document.getElementById("sexo").value,
+doctor: document.getElementById("doctor").value,
+diagnostico: document.getElementById("diagnostico").value,
+tratamiento: document.getElementById("tratamiento").value,
+observaciones: document.getElementById("observaciones").value
+})
+})
+.then(()=>alert("Expediente guardado"));
+}
+</script>
+
+<script>
+function enviarContacto(){
+
+const url = "https://script.google.com/macros/s/AKfycbyCFgV1YjeLgZ1Ddya5pm8jEQVspwkGxnZDJv_4PZlxaRsi_2Yn46L2dKVxGBzNUlj8/exec";
+
+fetch(url, {
+method: "POST",
+body: new URLSearchParams({
+nombre: document.getElementById("nombreC").value,
+telefono: document.getElementById("telefonoC").value,
+correo: document.getElementById("correoC").value,
+mensaje: document.getElementById("mensajeC").value,
+tipo: "contacto"
+})
+})
+.then(r => r.text())
+.then(data => {
+  alert("Mensaje enviado correctamente");
+  console.log(data);
+})
+.catch(err => {
+  alert("Error al enviar");
+  console.log(err);
+});
+
+}
+</script>
+
+	
+<script>
+function enviarContacto(){
+
+const url = "https://script.google.com/macros/s/AKfycbyCFgV1YjeLgZ1Ddya5pm8jEQVspwkGxnZDJv_4PZlxaRsi_2Yn46L2dKVxGBzNUlj8/exec";
+
+fetch(url, {
+  method: "POST",
+  body: new URLSearchParams({
+    nombre: document.getElementById("nombreC").value,
+    telefono: document.getElementById("telefonoC").value,
+    correo: document.getElementById("correoC").value,
+    mensaje: document.getElementById("mensajeC").value
+  })
+})
+.then(res => res.text())
+.then(data => {
+  alert("✅ Mensaje enviado y guardado en Google Sheets");
+})
+.catch(err => {
+  alert("❌ Error al enviar");
+  console.log(err);
+});
+
+}
+</script>
+</body>
+<div id="modalDoc" style="
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.6);
+justify-content:center;
+align-items:center;
+padding:20px;
+z-index:2000;
+">
+
+<div style="
+background:#fff;
+padding:25px;
+border-radius:15px;
+max-width:500px;
+text-align:center;
+">
+
+<span onclick="cerrarDoc()" style="cursor:pointer; float:right; font-size:20px;">✖</span>
+
+<img id="docImg" style="width:120px;height:120px;border-radius:50%;object-fit:cover;">
+<h2 id="docNombre"></h2>
+<h4 id="docEsp" style="color:#0d6efd;"></h4>
+<p id="docInfo" style="text-align:justify;"></p>
+
+</div>
+</div>
+</html>
